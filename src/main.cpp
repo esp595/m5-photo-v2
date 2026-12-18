@@ -1,8 +1,38 @@
-M5.Display.setTextColor(TFT_GREEN, TFT_BLACK);
+M5.Display.fillScreen(TFT_BLACK);
+  jpeg.setPixelType(RGB565_LITTLE_ENDIAN);
+  if (!jpeg.openRAM(jpegBuf, size, JPEGDraw)) {
+    M5.Display.setCursor(5, 5);
+    M5.Display.println("Bad JPG");
+    return;
+  }
+
+  int srcW = jpeg.getWidth();
+  int srcH = jpeg.getHeight();
+
+  int scale = 8;
+  int opt = JPEG_SCALE_EIGHTH;
+  if (srcW <= SCREEN_W && srcH <= SCREEN_H) {
+    scale = 1; opt = 0;
+  } else if (srcW / 2 <= SCREEN_W && srcH / 2 <= SCREEN_H) {
+    scale = 2; opt = JPEG_SCALE_HALF;
+  } else if (srcW / 4 <= SCREEN_W && srcH / 4 <= SCREEN_H) {
+    scale = 4; opt = JPEG_SCALE_QUARTER;
+  }
+
+  int dstW = srcW / scale;
+  int dstH = srcH / scale;
+  offX = (SCREEN_W - dstW) / 2;
+  offY = (SCREEN_H - dstH) / 2;
+
+  jpeg.decode(0, 0, opt);
+  jpeg.close();
+
+  M5.Display.setTextColor(TFT_GREEN, TFT_BLACK);
   M5.Display.setCursor(2, SCREEN_H - 12);
   M5.Display.printf("%d/%d", idx + 1, fileCount);
 }
 
+// ---------- Проигрывание GIF ----------
 int playGif(int idx) {
   if (idx < 0 || idx >= fileCount) return 0;
 
@@ -81,6 +111,7 @@ int playGif(int idx) {
   return result;
 }
 
+// ---------- setup ----------
 void setup() {
   auto cfg = M5.config();
   M5.begin(cfg);
@@ -108,6 +139,7 @@ void setup() {
   drawMenu();
 }
 
+// ---------- loop ----------
 void loop() {
   M5.update();
   server.handleClient();

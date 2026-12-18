@@ -1,9 +1,14 @@
-.#include <M5Unified.h>
+#include <M5Unified.h>
 #include <LittleFS.h>
 #include <WiFi.h>
 #include <WebServer.h>
 #include <JPEGDEC.h>
 #include <AnimatedGIF.h>
+#include <M5GFX.h>
+#define TFT_BLACK  0x0000
+#define TFT_WHITE  0xFFFF
+#define TFT_YELLOW 0xFFE0
+#define TFT_GREEN  0x07E0
 
 const int SCR_W = 135;
 const int SCR_H = 240;

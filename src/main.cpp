@@ -69,13 +69,13 @@ int jpgDraw(JPEGDRAW* p) {
   return 1;
 }
 
-int gifDraw(GIFDRAW* p) {
-  if (!p->pPixels) return 1;
+void gifDraw(GIFDRAW* p)}
+  if (!p->pPixels) return;
 
   uint16_t* pal = (uint16_t*)p->pPalette;
   int sy = p->iY + p->y;
   int dy = gOffY + (int)(sy * gScale);
-  if (dy < 0 || dy >= SCR_H) return 1;
+  if (dy < 0 || dy >= SCR_H) return;
 
   uint16_t* row = &gifCanvas[dy * SCR_W];
   for (int x = 0; x < p->iWidth; x++) {
@@ -87,7 +87,7 @@ int gifDraw(GIFDRAW* p) {
       }
     }
   }
-  return 1;
+  return;
 }
 
 void loadFiles(bool gifMode) {

@@ -1,12 +1,4 @@
-M5.Display.fillScreen(TFT_BLACK);
-  jpeg.setPixelType(RGB565_LITTLE_ENDIAN);
-  if (!jpeg.openRAM(jpegBuf, size, JPEGDraw)) {
-    M5.Display.setCursor(5, 5);
-    M5.Display.println("Bad JPG");
-    return;
-  }
-
-  int srcW = jpeg.getWidth();
+int srcW = jpeg.getWidth();
   int srcH = jpeg.getHeight();
 
   int scale = 8;
